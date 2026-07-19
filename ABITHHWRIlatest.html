@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abith KB — Writer · Scriptwriter · Copywriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #8B1A1A;
+    --crimson-light: #A52020;
+    --crimson-dim: rgba(139,26,26,0.12);
+    --crimson-glow: rgba(139,26,26,0.06);
+    --gold: #C9A84C;
+    --gold-dim: rgba(201,168,76,0.15);
+    --ink: #0E0B08;
+    --ink-soft: #1C1610;
+    --parchment: #FAF7F2;
+    --parchment-warm: #F5EFE4;
+    --text-main: #1A1410;
+    --text-mid: #3D3028;
+    --text-muted: #7A6A58;
+    --border: rgba(139,26,26,0.15);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --display: 'Cinzel', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--parchment);
+    color: var(--text-main);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--crimson);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--crimson);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    color: var(--crimson);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--crimson);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--crimson); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: var(--parchment-warm);
+    z-index: 0;
+  }
+  .hero-left {
+    position: relative;
+    z-index: 1;
+    padding-right: 4rem;
+    padding-top: 5rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(3.2rem, 6vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-name span {
+    display: block;
+    color: var(--crimson);
+    font-style: italic;
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 3.5rem);
+    letter-spacing: 0.02em;
+  }
+  .hero-tagline {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .role-tag {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--crimson);
+    color: var(--crimson);
+    background: transparent;
+  }
+  .hero-cta {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    background: var(--crimson);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .hero-cta:hover {
+    background: var(--crimson-light);
+    transform: translateY(-2px);
+  }
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: 5rem;
+    padding-left: 2rem;
+  }
+  .hero-quote-block {
+    max-width: 380px;
+    padding: 2.5rem 2.5rem 2.5rem 3rem;
+    border-left: 3px solid var(--crimson);
+    background: white;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    opacity: 0;
+    animation: fadeLeft 0.8s 0.8s forwards;
+  }
+  .hero-quote-block p {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--text-mid);
+    font-style: italic;
+  }
+  .hero-quote-block .attr {
+    margin-top: 1.2rem;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    font-style: normal;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.5s forwards;
+    z-index: 2;
+  }
+  .hero-scroll span {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--crimson), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: start;
+    background: var(--ink-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  #about::before {
+    content: 'ABITH';
+    position: absolute;
+    top: -1rem;
+    right: -1rem;
+    font-family: var(--display);
+    font-size: 18rem;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+  .about-label {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .about-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    color: var(--parchment);
+    line-height: 1.15;
+    font-style: italic;
+  }
+  .about-content p {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: rgba(250,247,242,0.7);
+    margin-bottom: 1.5rem;
+  }
+  .about-content p strong {
+    color: var(--parchment);
+    font-weight: 400;
+  }
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .pillar {
+    padding: 1.5rem;
+    border: 1px solid rgba(139,26,26,0.3);
+    background: rgba(139,26,26,0.05);
+  }
+  .pillar-num {
+    font-family: var(--display);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--crimson);
+    margin-bottom: 0.5rem;
+  }
+  .pillar p {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: rgba(250,247,242,0.6);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* WORK */
+  #work {
+    padding: 8rem 4rem;
+    background: var(--parchment);
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    margin-bottom: 5rem;
+  }
+  .section-label {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--crimson);
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--ink);
+    font-style: italic;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* WORK TABS */
+  .work-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+  .work-tab {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.6rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .work-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 0; height: 2px;
+    background: var(--crimson);
+    transition: width 0.3s;
+  }
+  .work-tab.active { color: var(--crimson); }
+  .work-tab.active::after { width: 100%; }
+  .work-tab:hover { color: var(--crimson); }
+
+  .work-panel { display: none; }
+  .work-panel.active { display: block; }
+
+  /* ESSAY CARDS */
+  .essay-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .essay-card {
+    background: white;
+    padding: 2.5rem;
+    position: relative;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .essay-card:hover {
+    border-left-color: var(--crimson);
+    box-shadow: 0 12px 50px rgba(0,0,0,0.08);
+  }
+  .essay-card-num {
+    font-family: var(--display);
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--crimson);
+    margin-bottom: 1rem;
+  }
+  .essay-card h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+    line-height: 1.2;
+  }
+  .essay-card .essay-type {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .essay-card p {
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-mid);
+  }
+  .essay-card-expand {
+    margin-top: 1.5rem;
+    display: none;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-mid);
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+  .essay-card.expanded .essay-card-expand { display: block; }
+  .read-toggle {
+    margin-top: 1.2rem;
+    font-family: var(--display);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    background: none;
+    border: none;
+    cursor: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.3s;
+  }
+  .read-toggle:hover { gap: 0.8rem; }
+  .read-toggle::after { content: '→'; }
+
+  .watch-reel { text-decoration: none; }
+  .watch-reel::after { content: '↗'; }
+
+  .essay-card.reel-card { cursor: none; }
+
+  /* SCRIPT CARDS */
+  .script-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .script-card {
+    background: var(--parchment-warm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+  .script-card:hover {
+    box-shadow: 0 12px 50px rgba(139,26,26,0.08);
+  }
+  .script-card-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 2.5rem;
+    cursor: pointer;
+  }
+  .script-num {
+    font-family: var(--display);
+    font-size: 2rem;
+    color: var(--crimson);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .script-meta h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .script-details {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .script-detail {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .script-detail.type { color: var(--crimson); }
+  .script-toggle-btn {
+    font-family: var(--display);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    background: none;
+    border: 1px solid var(--crimson);
+    padding: 0.5rem 1.2rem;
+    cursor: none;
+    transition: background 0.3s, color 0.3s;
+    white-space: nowrap;
+  }
+  .script-toggle-btn:hover {
+    background: var(--crimson);
+    color: white;
+  }
+  .script-btn-group {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .script-download-btn {
+    font-family: var(--display);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.2rem;
+    cursor: none;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .script-download-btn::before {
+    content: '↓';
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+  .script-download-btn:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+    background: var(--crimson-glow);
+  }
+  .script-body {
+    display: none;
+    padding: 0 2.5rem 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .script-body.open { display: block; }
+  .script-concept {
+    padding: 1.5rem;
+    background: white;
+    border-left: 3px solid var(--crimson);
+    margin: 1.5rem 0 2rem;
+  }
+  .script-concept-label {
+    font-family: var(--display);
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .script-concept p {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.75;
+    color: var(--text-mid);
+  }
+  .script-scenes { margin-top: 1.5rem; }
+  .scene-block {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .scene-block:last-child { border-bottom: none; }
+  .scene-label {
+    font-family: var(--display);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 0.5rem;
+  }
+  .scene-block p {
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-mid);
+  }
+  .scene-block .dialogue {
+    margin: 0.8rem 0 0 1.5rem;
+    font-style: italic;
+    color: var(--text-mid);
+    border-left: 2px solid var(--crimson-dim);
+    padding-left: 1rem;
+  }
+
+  /* DIVIDER */
+  .crimson-divider {
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(to right, var(--crimson), var(--gold), var(--crimson));
+  }
+
+  /* MODAL OVERLAY for full essay */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(14,11,8,0.85);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 3rem 1rem;
+  }
+  .overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+  .overlay-content {
+    background: var(--parchment);
+    max-width: 720px;
+    width: 100%;
+    padding: 4rem;
+    position: relative;
+  }
+  .overlay-close {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: none;
+    border: none;
+    font-family: var(--display);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--crimson);
+    cursor: none;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--crimson);
+  }
+  .overlay-close:hover { background: var(--crimson); color: white; }
+  .overlay-eyebrow {
+    font-family: var(--display);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .overlay-title {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    line-height: 1.1;
+  }
+  .overlay-body p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.95;
+    color: var(--text-mid);
+    margin-bottom: 1.3rem;
+  }
+  .overlay-body .pullquote {
+    margin: 2rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--crimson);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text-main);
+    background: var(--parchment-warm);
+  }
+
+  /* SERVICES */
+  #services {
+    background: var(--parchment-warm);
+    padding: 8rem 4rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+  .service-item {
+    background: var(--parchment);
+    padding: 3rem 2.5rem;
+    transition: background 0.3s;
+  }
+  .service-item:hover { background: white; }
+  .service-icon {
+    font-family: var(--display);
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .service-icon::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--crimson);
+  }
+  .service-item h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .service-item p {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink);
+    padding: 8rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: 'KB';
+    position: absolute;
+    bottom: -3rem;
+    right: 0;
+    font-family: var(--display);
+    font-size: 22rem;
+    color: rgba(255,255,255,0.025);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+  .contact-inner {
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-label {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--parchment);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+  .contact-tagline {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: rgba(250,247,242,0.5);
+    font-style: italic;
+    margin-bottom: 3.5rem;
+    line-height: 1.6;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-decoration: none;
+    padding: 1.2rem 2rem;
+    border: 1px solid rgba(139,26,26,0.3);
+    transition: border-color 0.3s, background 0.3s;
+    max-width: 400px;
+  }
+  .contact-link:hover {
+    border-color: var(--crimson);
+    background: rgba(139,26,26,0.08);
+  }
+  .contact-link-label {
+    font-family: var(--display);
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    min-width: 70px;
+  }
+  .contact-link-val {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--parchment);
+    font-weight: 300;
+  }
+  .contact-available {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 3rem;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.4);
+  }
+  .contact-available::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4CAF50;
+    animation: pulse 2s infinite;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink-soft);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(139,26,26,0.2);
+  }
+  footer p {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: rgba(250,247,242,0.25);
+  }
+  .footer-mark {
+    font-family: var(--display);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--crimson);
+    opacity: 0.6;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.7); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* REVEAL on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 2rem 4rem; }
+    .hero::before { display: none; }
+    .hero-left { padding-right: 0; }
+    .hero-right { align-items: flex-start; margin-top: 3rem; }
+    #about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    #work, #services, #contact { padding: 5rem 2rem; }
+    .essay-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .work-tab { padding: 0.8rem 1.1rem; font-size: 0.58rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .overlay-content { padding: 2.5rem 1.5rem; }
+    .about-pillars { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ABITH KB</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Portfolio · Writer</p>
+    <h1 class="hero-name">
+      ABITH
+      KB
+       <span>Words that convert.</span>
+    </h1>
+    <p class="hero-tagline">Stories that speak. Essays that move. Scripts that stay.</p>
+    <div class="hero-roles">
+      <span class="role-tag">Writer</span>
+      <span class="role-tag">Scriptwriter</span>
+      <span class="role-tag">Copywriter</span>
+      <span class="role-tag">Storyteller</span>
+    </div>
+    <a href="#work" class="hero-cta">View Work</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-quote-block">
+      <p>I believe in creating at a slow, intentional pace. Not pushed, but guided. Every piece carries the calm, the care, and the quiet honesty that comes from taking time with the craft.</p>
+      <p class="attr">Abith KB · Writer's Manifesto</p>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="crimson-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <p class="about-label reveal">About</p>
+    <h2 class="about-heading reveal reveal-delay-1">Logic<br>meets<br><em style="color:var(--crimson)">feeling.</em></h2>
+  </div>
+  <div class="about-content">
+    <p class="reveal">Hi, I'm <strong>Abith KB</strong>  a writer who transforms ideas into clear, resonant, and meaningful narratives. I craft stories, articles, scripts, and creative pieces that connect deeply with readers, whether through narrative-driven writing, reflective essays, or emotion-rich storytelling.</p>
+    <p class="reveal reveal-delay-1">My engineering background gave me structure and analytical clarity, while my writing journey shaped my voice, emotional depth, and creative purpose. I bring together <strong>logic and creativity</strong> to produce work that feels real, grounded, and memorable.</p>
+    <p class="reveal reveal-delay-2">Whether it is storytelling, articles, personal essays, scripts, or creative projects, I aim to create work that carries meaning rather than simply filling space. My intention is to write pieces that stay with people, move them, and reflect the world with honesty and depth.</p>
+    <div class="about-pillars">
+      <div class="pillar reveal">
+        <p class="pillar-num">01</p>
+        <p>Human emotion and authenticity at the core of every piece</p>
+      </div>
+      <div class="pillar reveal reveal-delay-1">
+        <p class="pillar-num">02</p>
+        <p>Clean, intentional flow with strong narrative structure</p>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <p class="pillar-num">03</p>
+        <p>Real-life perspectives that readers recognise as their own</p>
+      </div>
+      <div class="pillar reveal reveal-delay-3">
+        <p class="pillar-num">04</p>
+        <p>Work that carries meaning rather than simply filling space</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-header reveal">
+    <span class="section-label">Selected Work</span>
+    <h2 class="section-title">The portfolio</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="work-tabs">
+    <button class="work-tab active" onclick="switchTab('essays', this)">Essays &amp; Stories</button>
+    <button class="work-tab" onclick="switchTab('scripts', this)">Ad Film Scripts</button>
+    <button class="work-tab" onclick="switchTab('reels', this)">Reels &amp; Shortform</button>
+    <button class="work-tab" onclick="switchTab('copy', this)">Copywriter</button>
+  </div>
+
+  <!-- ESSAYS PANEL -->
+  <div class="work-panel active" id="panel-essays">
+    <div class="essay-grid">
+
+      <!-- CHAI CHAOS MUMBAI -->
+      <div class="essay-card reveal" onclick="openOverlay('mumbai')">
+        <p class="essay-card-num">01 / Essay</p>
+        <h3>Chai, Chaos &amp; Mumbai</h3>
+        <p class="essay-type">Personal Essay · Narrative</p>
+        <p>A Keralite's first year in Mumbai. From the trains to the red street, from vada pav to the sea at Marine Drive. A love letter written in honest confusion.</p>
+        <button class="read-toggle">Read Essay</button>
+      </div>
+
+      <!-- THE VOID IN HIM -->
+      <div class="essay-card reveal reveal-delay-1" onclick="openOverlay('void')">
+        <p class="essay-card-num">02 / Short Fiction</p>
+        <h3>The Void in Him</h3>
+        <p class="essay-type">Short Fiction · Psychological</p>
+        <p>Two young men on a beach. An old man who doesn't move. A photo that reveals something far more terrifying than expected. A quiet horror.</p>
+        <button class="read-toggle">Read Story</button>
+      </div>
+
+      <!-- HIM AND HUMANS -->
+      <div class="essay-card reveal" onclick="openOverlay('himhumans')">
+        <p class="essay-card-num">03 / Flash Fiction</p>
+        <h3>Him and Humans</h3>
+        <p class="essay-type">Flash Fiction · Humour</p>
+        <p>A man on a beach finds more company in crows and dogs than in people. A short, sharp piece about the way we talk past each other.</p>
+        <button class="read-toggle">Read Piece</button>
+      </div>
+
+      <!-- ADUKALLA (Malayalam) -->
+      <div class="essay-card reveal reveal-delay-1" onclick="openOverlay('adukalla')">
+        <p class="essay-card-num">04 / Personal Essay</p>
+        <h3>അടുക്കള <span style="font-size:0.8em;font-family:var(--sans);font-style:normal;">(The Kitchen)</span></h3>
+        <p class="essay-type">Malayalam Essay · Memory</p>
+        <p>A man at sixty remembers a Sunday meal he missed. His mother's kitchen, the smell of fish curry, and the moment he chose his phone over the table. In Malayalam.</p>
+        <button class="read-toggle">Read Essay</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRIPTS PANEL -->
+  <div class="work-panel" id="panel-scripts">
+    <div class="script-grid">
+
+      <!-- SCRIPT 1: THE GUY -->
+      <div class="script-card reveal">
+        <div class="script-card-header" onclick="toggleScript('script1')">
+          <span class="script-num">01</span>
+          <div class="script-meta">
+            <h3>The Guy</h3>
+            <div class="script-details">
+              <span class="script-detail type">Ad Film Script</span>
+              <span class="script-detail">90 Seconds</span>
+              <span class="script-detail">Cinematic · Odd · Warm</span>
+            </div>
+          </div>
+          <div class="script-btn-group" onclick="event.stopPropagation()">
+            <a class="script-download-btn" href="TheWeirdGuy.pdf" download="TheWeirdGuy.pdf">Download whole script</a>
+            <button class="script-toggle-btn" id="btn-script1" onclick="toggleScript('script1')">Read Script idea</button>
+          </div>
+        </div>
+        <div class="script-body" id="script1">
+          <div class="script-concept">
+            <p class="script-concept-label">The Concept</p>
+            <p>Two worlds. One invisible wall. A beloved neighbourhood restaurant with empty chairs. A corporate manager whose phone never rings. Both have the same problem. No visibility. No digital presence. Then a strange figure appears. He doesn't introduce himself. He doesn't sell anything. He just watches, observes, and delivers.</p>
+          </div>
+          <div class="script-scenes">
+            <div class="scene-block">
+              <p class="scene-label">Scene 1 · Mane Oota Restaurant · Day</p>
+              <p>A weathered wooden signboard. Hand-painted letters. Fading paint that has seen years. Fast cuts of food being prepared. Steam rises from each dish, thick, curling, beautiful, moving like clouds. A man in his mid-50s. White beard. Kind eyes. He closes his eyes, leans forward, takes one long slow breath through his nose. Wide shot reveals every chair empty. Every table set and waiting. A fly drifts lazily across the frame.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 2 · The Weird Guy Appears · Day</p>
+              <p>Feet walking down the street. Unhurried. Deliberate. A figure, face obscured, wearing something with a brand mark. He stops directly in front of the restaurant. Doesn't walk in. Just stops. Looks at the empty chairs. Tilts his head slightly, like a doctor reading a diagnosis. Then walks away into the crowd.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 3 · Corporate Office · Day</p>
+              <p>A glass-walled cabin. A man in his 30s. Well-dressed. A phone that isn't ringing. Analytics showing embarrassingly low numbers. He refreshes the page. Same numbers. A whiteboard behind him shows a sales pipeline with three names, all crossed out. He spins slowly in his chair once. Stares at the ceiling.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 4 · The Delivery</p>
+              <p>The figure picks up a small stone. Wraps it carefully in a folded paper. Throws it through the open doorway. The owner strides toward the door, shouting.</p>
+              <p class="dialogue">"Aye!!"</p>
+              <p>The figure bolts. The run is wrong. Too stiff. Too strange. The owner chases him half a block then stops, out of breath. Meanwhile a pendrive slides under the manager's cabin door.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 5 · The Discovery · Parallel Cut</p>
+              <p>The owner unwraps the stone. Handwritten paper. Clean. Simple. A web address. The manager plugs in the pendrive. One file. A shortcut. He clicks it. A browser opens. Both scrolling. Services appearing. Their faces shift from skepticism to recognition.</p>
+              <p class="dialogue">"This is exactly what I need."</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 6 · Transformation Montage</p>
+              <p>The restaurant board, sharp and new, still the same name but now looking like it means something. Customers coming in. Chairs filling. Noise and steam and life. The owner's phone buzzing. The manager's cabin, phone ringing mid-first ring, whiteboard pipeline full, nothing crossed out.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Ending Option A · Recommended · Respect Without Words</p>
+              <p>The shop is full. The owner spots the figure in the corner, still masked, waiting for his curry. The owner stops. Looks at him for one long beat. Slow fade to black. Logo. Clean. Unhurried.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCRIPT 2: ARTHAYITHA -->
+      <div class="script-card reveal reveal-delay-1">
+        <div class="script-card-header" onclick="toggleScript('script2')">
+          <span class="script-num">02</span>
+          <div class="script-meta">
+            <h3>Arthayitha?</h3>
+            <div class="script-details">
+              <span class="script-detail type">Ad Film Script · Episode 02</span>
+              <span class="script-detail">60-75 Seconds</span>
+              <span class="script-detail">Dry Comedy · Hyper-Local · Warm</span>
+            </div>
+          </div>
+          <div class="script-btn-group" onclick="event.stopPropagation()">
+            <a class="script-download-btn" href="ArthayithaScript.pdf" download="ArthayithaScript.pdf">Download whole script</a>
+            <button class="script-toggle-btn" id="btn-script2" onclick="toggleScript('script2')">Read Script idea</button>
+          </div>
+        </div>
+        <div class="script-body" id="script2">
+          <div class="script-concept">
+            <p class="script-concept-label">The Concept</p>
+            <p>Everyone has had this moment. You're standing right where the map told you to be. The blue dot is blinking. And there is nothing in front of you except a wall, a stray dog, and the quiet realisation that technology has completely failed you. You ask someone nearby. They answer with full confidence in a language that doesn't exist. Then out of nowhere, one person gets you there. Clearly. Precisely. No confusion.</p>
+          </div>
+          <div class="script-scenes">
+            <div class="scene-block">
+              <p class="scene-label">Scene 1 · The Footpath · Day</p>
+              <p>Close up on shoes walking. Not local shoes. Clean white sneakers, tourist energy. The footpath is alive with chaos. Camera tilts up to a man in his late 20s. Backpack. Sunglasses pushed up on his head. Staring at his phone like it owes him money.</p>
+              <p class="dialogue">Google Maps: "You have arrived at your destination."</p>
+              <p>He looks up. A wall. Just a wall. No shop. No building. No signage. A stray dog sleeping at the base. He lifts his sunglasses and sighs deeply.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 2 · The Local Guys</p>
+              <p>Three local men under a tangle of electric wires. One pointing up at something. One holding a notebook. One eating a banana. The tourist walks over. Clears his throat politely.</p>
+              <p class="dialogue">"Excuse me, can you tell me where [destination] is?"</p>
+              <p>The man with the notebook steps forward with great confidence. Takes a breath. And speaks absolute nonsense. Not Kannada. Not Hindi. Not any language. Pure confident gibberish delivered with full eye contact, hand gestures, and pointing in three different directions simultaneously. He finishes. Nods firmly.</p>
+              <p class="dialogue">"Arthayitha?"</p>
+              <p>A cuckoo sound pops in the background. The tourist stares.</p>
+              <p class="dialogue">"I'm sorry... what?"</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 3 · The Collision</p>
+              <p>The tourist backs away. Turns around. Walks directly into someone. A familiar figure. Same posture. Same stillness. Something on his face, a mark. A mask. The same odd character from the previous film. The tourist doesn't know this person, but something about the way the figure stands makes him stop.</p>
+              <p class="dialogue">"Sorry, do you know where [destination] is?"</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 4 · The Explanation</p>
+              <p>The figure speaks. Clearly. Precisely. Every landmark named correctly. Turn left at the filter coffee place, past the old bookshop, the building with the blue gate. No gibberish. No confusion. Just the exact information delivered like it's the simplest thing in the world.</p>
+              <p class="dialogue">"Oh. That's really close."</p>
+              <p>The tourist starts walking. Stops. Turns back to say thank you. The figure has already turned away. Already walking. Already somewhere else.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 5 · The Destination · Final</p>
+              <p>The tourist arrives. Blue gate. Exactly as described. He looks at his phone, Google Maps still showing the wrong location. Looks at the building. Smiles. Puts the phone in his pocket. Wide shot of the street behind him, busy, loud, chaotic, beautiful. Somewhere in the crowd a familiar figure walking away. You can't quite see him clearly. But you know it's him.</p>
+              <p class="dialogue">Copy: The internet will get you close. We get you there.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCRIPT 3: THE WINDOW -->
+      <div class="script-card reveal reveal-delay-2">
+        <div class="script-card-header" onclick="toggleScript('script3')">
+          <span class="script-num">03</span>
+          <div class="script-meta">
+            <h3>The Window</h3>
+            <div class="script-details">
+              <span class="script-detail type">Brand Film Script · Standalone</span>
+              <span class="script-detail">75-90 Seconds</span>
+              <span class="script-detail">Quiet · Cinematic · No Dialogue</span>
+            </div>
+          </div>
+          <div class="script-btn-group" onclick="event.stopPropagation()">
+            <a class="script-download-btn" href="TheWindowScript.pdf" download="TheWindowScript.pdf">Download Script idea </a>
+            <button class="script-toggle-btn" id="btn-script3" onclick="toggleScript('script3')">Read whole Script</button>
+          </div>
+        </div>
+        <div class="script-body" id="script3">
+          <div class="script-concept">
+            <p class="script-concept-label">The Concept</p>
+            <p>A grandfather has been arranging his shop window every morning for decades. The craft is perfect. The care is undeniable. But the city walks past without looking up. His granddaughter visits one afternoon. She sits in the corner. She looks at his hands, his window, his work. She looks at her laptop. Something clicks. She never tells him what she did. She just did it. The next morning, three small things are different.</p>
+          </div>
+          <div class="script-scenes">
+            <div class="scene-block">
+              <p class="scene-label">Scene 1 · Before Dawn · The Shop</p>
+              <p>Black screen. The sound of a shutter rolling up. Metal on metal, the sound of someone who has done this ten thousand times. A sliver of warm light cuts through the dark. A man in his 60s. Unhurried. Deliberate. The kind of stillness that comes from decades of doing one thing with care. He picks up the first piece. Holds it up to the light. Places it in the window. Every object placed with intention, a tilt of the wrist, a slight adjustment, a step back. He stands at the edge of the shop and looks at what he has made. Folds his hands. Nods once, to himself, for himself.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 2 · The Street · Morning</p>
+              <p>The city comes alive. A chai vendor setting up. A scooter weaving through. Schoolchildren walking in pairs. The shop window sits there, beautiful and full. Nobody stops. Nobody looks. Faces going by in slow motion. Eyes forward. Phones out. Earphones in. The camera holds on the window as they pass. Through the glass he watches. Not with despair. Not with anger. Just waiting. The way someone waits who has been waiting a long time and has made peace with it.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 3 · The Granddaughter Arrives · Afternoon</p>
+              <p>The door opens. A young woman, mid-20s. She hugs him briefly. He smiles the way grandparents smile, like no time has passed at all. She sits in the corner with her laptop. She watches him. His hands arranging. His focus. His care. She looks at the window. Then at the street outside. Something settles in her expression. Quiet certainty. She opens her laptop. We never see the screen. Only her face, focused, unhurried, certain. The evening light fades. She is still there. She closes the laptop. Hugs him again, longer this time. He pats her hand. She leaves.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 4 · Three Small Changes · Next Morning</p>
+              <p>The shutter rolls up again. Same sound. Same sliver of light. Same hands. He begins the arrangement. But as he places the last piece, he picks up a card from the counter, one he didn't put there. His shop name, properly typeset. A small clean logo. He turns it over in his hands. Doesn't fully understand where it came from. Places it gently in the window. His phone buzzes. He glances at it. The screen visible for two seconds: People near you searched for this today. He frowns. Sets it down. Goes back to his arrangement.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 5 · The Street · Same Time · Something Has Changed</p>
+              <p>The same chai vendor. The same scooters. The same schoolchildren. Except a woman walking past slows down. We see her phone screen for one second: a clean sponsored listing, his shop photo, his shop name, her location. She looks from the phone to the window. Puts it in her bag. Turns fully toward the shop. Behind her a man slows. Then a couple. Then someone from across the road crosses over just to look. The window hasn't changed. What changed is who can see it.</p>
+            </div>
+            <div class="scene-block">
+              <p class="scene-label">Scene 6 · The Granddaughter · Elsewhere</p>
+              <p>She never told him. She never needed to. Her phone buzzes. A notification. His shop. Five stars. She reads it. Reads it again. Her eyes fill just slightly. She doesn't cry. She just smiles the way you smile when something you believed in finally gets seen.</p>
+              <p class="dialogue">Copy: Your work was always worth seeing. We make sure the right people see it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+
+  <!-- REELS & SHORTFORM PANEL -->
+  <div class="work-panel" id="panel-reels">
+    <div class="essay-grid">
+
+      <!-- FLIQ MEDIA -->
+    <div class="essay-card reel-card reveal" onclick="window.open('https://www.instagram.com/reel/DaX7ll2oZzg/?igsh=MXUxN2R0OHZhaXhoaw==', '_blank')">
+    <p class="essay-card-num">01 / Instagram Series</p>
+    <h3>Fliq Media</h3>
+    <p class="essay-type">Scriptwriting</p>
+    <p>Worked with Fliq Media to write a hook-driven Instagram reel series in Manglish, crafted for maximum audience retention, fast-paced storytelling, and shareability. One of the reels crossed <strong>1 million+ views</strong>, demonstrating strong audience engagement and viral reach.</p>
+    <a class="read-toggle watch-reel" href="https://www.instagram.com/reel/DaX7ll2oZzg/?igsh=MXUxN2R0OHZhaXhoaw==" target="_blank" rel="noopener" onclick="event.stopPropagation()">Watch Reel</a>
+</div>
+
+      <!-- City Ceramics -->
+     <div class="essay-card reel-card reveal reveal-delay-1" onclick="window.open('https://www.instagram.com/cityceramics/', '_blank')">
+    <p class="essay-card-num">02 / ad Brand Scripts</p>
+    <h3>City Ceramics</h3>
+    <p class="essay-type">Commercial Scriptwriting</p>
+    <p>Developed <strong>4 original commercial film concepts</strong> for City Ceramics, blending emotional storytelling with brand messaging. The campaigns focused on family, home, and life's meaningful moments, crafted as cinematic 45–60 second advertisements.</p>
+  
+</div>
+
+      <!-- VIAZOVA TRAVEL -->
+      <div class="essay-card reel-card reveal" onclick="window.open('https://www.instagram.com/reel/REPLACE_VIAZOVA_TRAVEL/', '_blank')">
+        <p class="essay-card-num">03 / Reel Script</p>
+        <h3>Viazova Travel</h3>
+        <p class="essay-type">Instagram Reel · Travel</p>
+        <p>A travel brand reel built around a single visual promise rather than a checklist of destinations, paired with a concept thread for the wider campaign rollout.</p>
+      </div>
+
+      <!-- HEYDAY BALLOONS -->
+      <div class="essay-card reel-card reveal reveal-delay-1" onclick="window.open('https://www.instagram.com/reel/DZcWhWch9Pc/?igsh=Zno3cXlxcG9rZGV1')">
+        <p class="essay-card-num">04 / Shortform</p>
+        <h3>Heyday Balloons</h3>
+        <p class="essay-type">Product Reel · Celebration</p>
+        <p>A quick-cut celebration-brand reel script, light and rhythmic, designed to sit comfortably between event content and paid social.</p>
+        <a class="read-toggle watch-reel" href="https://www.instagram.com/reel/DZcWhWch9Pc/?igsh=Zno3cXlxcG9rZGV1" target="_blank" rel="noopener" onclick="event.stopPropagation()">Watch Reel</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COPYWRITER PANEL -->
+  <div class="work-panel" id="panel-copy">
+    <div class="essay-grid">
+
+      <!-- CITY CERAMICS -->
+      <div class="essay-card reveal">
+        <p class="essay-card-num">01 / Brand Copy</p>
+        <h3>City Ceramics</h3>
+        <p class="essay-type">Brand Copywriting · NRI Narrative</p>
+        <p>Campaign copy built around quiet, emotionally restrained NRI-family narratives, positioning the brand as the emotional payoff of everyday sacrifice rather than the hero of the story.</p>
+        <button class="read-toggle">Read Copy</button>
+      </div>
+
+      <!-- TRUALT BIOENERGY -->
+      <!-- <div class="essay-card reveal reveal-delay-1">
+        <p class="essay-card-num">02 / Campaign Copy</p>
+        <h3>TruAlt Bioenergy</h3>
+        <p class="essay-type">Farm-to-Fuel · Kannada Cultural Framing</p>
+        <p>Copy rooted in rural Karnataka, built on farm-to-fuel storytelling with culturally specific Kannada framing rather than generic sustainability language.</p>
+        <button class="read-toggle">Read Copy</button>
+      </div> -->
+
+      <!-- ARMAF BEAUTY -->
+      <!-- <div class="essay-card reveal">
+        <p class="essay-card-num">03 / Web Series Copy</p>
+        <h3>Armaf Beauty</h3>
+        <p class="essay-type">3-Episode YouTube Series · Brand Integration</p>
+        <p>Copy and episode framing for a 3-part YouTube web series, weaving brand integration into each episode without breaking the story's momentum.</p>
+        <button class="read-toggle">Read Copy</button>
+      </div> -->
+
+      <!-- SUNDAYEVENTZ -->
+      <div class="essay-card reveal reveal-delay-1">
+        <p class="essay-card-num">04 / Brand Copy</p>
+        <h3>Sundayeventz</h3>
+        <p class="essay-type">Event Brand · Copywriting</p>
+        <p>Tone-first brand copy for an events business, built to sound like a person, not a price list.</p>
+        <button class="read-toggle">Read Copy</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-label">Services</span>
+    <h2 class="section-title">What I offer</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-item reveal">
+      <p class="service-icon">Scriptwriting</p>
+      <h3>Ad Films &amp; Brand Videos</h3>
+      <p>Conceptual scripts for ad films, brand stories, and campaign series. Emotional beats and visual direction included. Built to make audiences feel before they understand.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-1">
+      <p class="service-icon">Copywriting</p>
+      <h3>Brand Voice &amp; Creative Copy</h3>
+      <p>Website copy, brand narratives, taglines, and messaging that carries personality. Clear. Intentional. Words that earn their place on the page.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-2">
+      <p class="service-icon">Long-form</p>
+      <h3>Essays &amp; Storytelling</h3>
+      <p>Personal essays, narrative pieces, and creative writing for publications, blogs, and branded content. Work that stays with people long after they finish reading.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="contact-label reveal">Get in Touch</p>
+    <h2 class="contact-heading reveal reveal-delay-1">Let's build<br><em>something<br>real.</em></h2>
+    <p class="contact-tagline reveal reveal-delay-2">Open for collaborations, commissions, and creative partnerships. If you have a story worth telling, let's tell it well.</p>
+    <div class="contact-links reveal reveal-delay-2">
+      <a href="mailto:abithkb1@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-val">abithkb1@gmail.com</span>
+      </a>
+      <a href="tel:+919746618923" class="contact-link">
+        <span class="contact-link-label">Phone</span>
+        <span class="contact-link-val">+91 97466 18923</span>
+      </a>
+      <div class="contact-link" style="pointer-events:none;">
+        <span class="contact-link-label">Based in</span>
+        <span class="contact-link-val">Wayanad, Kerala, India</span>
+      </div>
+    </div>
+    <p class="contact-available reveal reveal-delay-3">Available for new projects</p>
+  </div>
+</section>
+
+<footer>
+  <p>Abith KB · Writer · Scriptwriter · Copywriter</p>
+  <span class="footer-mark">ABITH KB</span>
+  <p>Made with stillness, depth, and intention.</p>
+</footer>
+
+<!-- OVERLAYS FOR ESSAYS -->
+
+<!-- MUMBAI OVERLAY -->
+<div class="overlay" id="overlay-mumbai" onclick="closeOverlayIfBg(event, 'mumbai')">
+  <div class="overlay-content">
+    <button class="overlay-close" onclick="closeOverlay('mumbai')">Close</button>
+    <p class="overlay-eyebrow">Personal Essay</p>
+    <h2 class="overlay-title">Chai, Chaos &amp; Mumbai</h2>
+    <div class="overlay-body">
+      <p>When it's a lazy morning, the sun shines brighter than usual, giving an astonishing beauty to Monday on a random day. When this happens, I usually run towards the nearby chayakada (tea shop), my Malayali taste buds always make me choose Kerala Cafe, which helps me revisit Abukante Chayakada, where I visit when I'm home. The way they beat chai from one cup to another is always cool; it makes you watch like an 8-year-old. And morning chai gives me the energy Mumbai demands, especially when it comes to catching the train.</p>
+      <p>As of now, it's been a year since I came from Kerala to Mumbai. I admired these streets long before I walked through them in Wake Up Sid. The film wasn't just about the actors; Mumbai itself played the role. I used to dream of a small apartment and late-night walks with Aysha when I was fifteen.</p>
+      <p>But I have never imagined the traffic and the rush that bombarded my life. I still remember when I first boarded the train to Mumbai with my appointment letter in hand and a backpack full of hope. The yellow-and-black taxis looked exactly like they did in the movies. The honking felt like a welcome note for me to the city, which I had dreamt of.</p>
+      <div class="pullquote">The jasmine flowers they wore carried a dullness in their scent, as if tired of pretending to bloom. The narrow street, dimly lit with flickering black lights, seemed to swallow everything within it.</div>
+      <p>That was just the beginning; the things I had only felt through the screen suddenly became real. The first few months were chaos wrapped in excitement. Finding an affordable flat felt like winning a lottery. Wandering alone, taking vada pav to reduce my instant hunger. Every street I walked had different stories to tell; the chaos of Dadar and the calm of Versova painted two sides of the same Mumbai. Yet somewhere in that chaos, I found rhythm.</p>
+      <p>I started capturing the flock of pigeons resting at the centre of the traffic circle, surrounded by brown-coloured buildings with black corridors that gave the scene a royal and warm look. The station vendors calling out, the smell of cutting chai and samosas, the sight of people sleeping peacefully on station benches, it all became part of my routine.</p>
+      <p>One day, I took Sachin along with me. He's been living in Mumbai for the past 15 years, every nook and corner of the city by heart for him, or at least that's what he says every time he takes a wrong turn. We rode until we started noticing a group of women dressed in bright red sarees, adorned with heavy ornaments.</p>
+      <p>I saw the sea gently playing along the curves of Marine Drive. The buildings touching the sky felt new and fresh to me. A year has passed by, and Aysha is still not found. I have memorised the streets, the bars to hang out at, the places to shop and even the accent needed to bargain.</p>
+      <p>"It all went past like yesterday, right?" I asked. "Haan bro, time uth bhadar bhagv gaya... bas tu hi slow hai." I smiled. "Haan bhai..." "Tu ek kaam kar, do chai bol." He looked at me, surprised. Then he laughed, and we both knew.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VOID OVERLAY -->
+<div class="overlay" id="overlay-void" onclick="closeOverlayIfBg(event, 'void')">
+  <div class="overlay-content">
+    <button class="overlay-close" onclick="closeOverlay('void')">Close</button>
+    <p class="overlay-eyebrow">Short Fiction</p>
+    <h2 class="overlay-title">The Void in Him</h2>
+    <div class="overlay-body">
+      <p>Arun sipped his tea and gave Chirag a small smile as they sat on the dimming beach, the waves slowly losing their color under the fading light. His gaze drifted toward an old man sitting alone near the shoreline, in the exact spot where they themselves had been earlier.</p>
+      <p>"Look at him... pathetic, right?" Chirag murmured.</p>
+      <p>Arun let out a soft scoff. "I would rather die than end up like that man, da."</p>
+      <p>Chirag nodded, and silence settled over them again. The sea spoke in gentle murmurs, trying to fill the emptiness neither of them acknowledged.</p>
+      <p>Later that night, back in their cramped room provided by the so-called premium web development institute that promised sky-high salaries, Arun struggled to sleep. The image of the old man clung to his thoughts like a shadow that didn't belong to him.</p>
+      <p>Finally, unable to push the feeling away, Arun sat up. "Let's go check on him," he said quietly. Before Chirag could argue, Arun had already grabbed the bike keys and walked out the door.</p>
+      <div class="pullquote">The beach at night felt colder. The waves sounded softer, as if even the ocean didn't want to disturb the figure still sitting there.</div>
+      <p>From a distance, they saw him again unchanged, unmoved. As if time had forgotten him. As Arun approached, something inside him tightened. The old man wasn't just still. He was staring directly at Arun. And his eyes were turning white.</p>
+      <p>Arun froze. A coldness crawled up his spine. His throat dried. His vision blurred at the edges. His body felt distant, like someone else was holding the strings that moved it.</p>
+      <p>Back near the bike, Chirag raised his phone, turned on night mode, and snapped a few photos. The images loaded slowly. One. Then another. Processing... Glitching... Until one photo finally became clear. In the picture, Arun stood with a knife pressed against his own throat.</p>
+      <p>He looked up toward the shoreline, expecting to see Arun somewhere, anywhere. But the beach was empty. Arun had disappeared.</p>
+      <p>Arun's eyes were white. Empty. And his face... it wasn't his anymore. It was older. Hollow. Twisting into the same expression as the old man who still sat quietly on the sand. The same man who never moved. The same man who seemed to be waiting. The same man Arun swore he would never become. Yet somehow, that night, he already had.</p>
+    </div>
+  </div>
+</div>
+
+<!-- HIM AND HUMANS OVERLAY -->
+<div class="overlay" id="overlay-himhumans" onclick="closeOverlayIfBg(event, 'himhumans')">
+  <div class="overlay-content">
+    <button class="overlay-close" onclick="closeOverlay('himhumans')">Close</button>
+    <p class="overlay-eyebrow">Flash Fiction</p>
+    <h2 class="overlay-title">Him and Humans</h2>
+    <div class="overlay-body">
+      <p>He made the beach, the sun, and the ultimate sunset turn out to be meaningless. Sure, he is happy as he was smiling and shaking his head with all the crows and dogs who were beside talking with him, he was anxiously making sure he was not surrounded by any human beings.</p>
+      <p>Suddenly, the crow asked, "How was the day?" He just burst into laughter all of a sudden and said, "The day will be more beautiful only if all the humans who told me I was a mute get buried 6 feet under!"</p>
+      <p>The dogs, crows, pigeons, and the sun who sat with him laughed all along. Of course, they should. The man was always a yapper. The humans never heard.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ADUKALLA OVERLAY -->
+<div class="overlay" id="overlay-adukalla" onclick="closeOverlayIfBg(event, 'adukalla')">
+  <div class="overlay-content">
+    <button class="overlay-close" onclick="closeOverlay('adukalla')">Close</button>
+    <p class="overlay-eyebrow">Personal Essay · Malayalam</p>
+    <h2 class="overlay-title">അടുക്കള</h2>
+    <div class="overlay-body" style="direction:ltr;">
+      <p style="font-family:var(--sans);font-weight:300;font-size:0.85rem;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:1.5rem;font-style:italic;">A man at sixty reflects on a Sunday meal he chose to miss. The kitchen now full of delivery boxes. His mother, no longer there to scold him. Written in Malayalam, a language that holds memory differently.</p>
+      <p style="font-family:var(--serif);font-size:1.1rem;line-height:2;color:var(--text-mid);">
+        അടുക്കളയിൽ കയറിയാൽ ഇപ്പോ നിറയെ ബോക്സ് കൊണ്ട് അഭിഷേകം ആണ്, ഓർഡർ ചെയ്ത് കഴിക്കുന്നത് ഇപ്പോ പതിവാ.
+      </p>
+      <p style="font-family:var(--serif);font-size:1.1rem;line-height:2;color:var(--text-mid);">
+        അവൾക്ക് ആണേ ഇപ്പോ തീരെ വയ്യ ഡോക്ടർ ബെഡ് റെസ്റ്റ് ചെയ്യാനാ പറഞ്ഞിരിക്കുന്നേ. പിന്നെ തൊ പറയരുത് അല്ലേ ഇവിടെ മക്കൾക്ക് ഒക്കെ കൂടുതൽ ഇഷ്ടം അതാ. ഞൻ ഇപ്പളും ഓർക്കുന്നു പ്നാട്ടിൽ ലീവ് ഇൻ വേരുന്നോൾ ഒക്കെ അടുക്കയിൽ ഉണർന്ന് ഇരിക്കണത്.
+      </p>
+      <p style="font-family:var(--serif);font-size:1.1rem;line-height:2;color:var(--text-mid);">
+        രാവിലെ വർക്ക് ചെയ്യാൻ ലാപ്ടോപ് തൊറക്കാകുമ്പോ സാമ്പാറിന്റെ നല്ല മണം ഉണ്ടാവും. എന്നിട്ട് എല്ലാം ഉണ്ടാക്കി കഴിയുമ്പോ എന്റെ പേര് നീട്ടി 'അമ്മ ഒന്ന് വിളിക്കും. എന്നാലും ഞൻ അനങ്ങില്ല. അത് ഒരു 10 പ്രാവശ്യം ആവുമ്പോൾ ഏ എനിക്ക് മൂഡ് വരൂ.
+      </p>
+      <p style="font-family:var(--serif);font-size:1.1rem;line-height:2;color:var(--text-mid);">
+        മോൻ വന്ന സന്തോഷം ആണ് അമ്മയ്ക്ക് ആ മുഖത്ത് അത് കാണാം. എന്നാലും ഞൻ അത് കണ്ടില്ല എന്ന നടിച്ചു. 'അമ്മ ബാക്കി ചെയ്യാൻ വെച്ച പണി എടുക്കാൻ പോവും. അന്ന് എനിക്ക് അത് കേട്ടിരിക്കാം ആയിരുന്നു എന്ന് ഈ 60-ആം വയസ്സിൽ തോന്നുന്നു.
+      </p>
+      <p style="font-family:var(--serif);font-size:1.1rem;line-height:2;color:var(--text-mid);">
+        ഇന്ന് തിരിഞ്ഞു നോക്കുമ്പോൾ ആ ചൂട് ഉള്ള ഭക്ഷണം ഞാൻ ഈ 60-ആം വയസ്സിലും കൊതിക്കുന്നു. അത് വിളി ചെരുന്ന അമ്മേനെ ഞൻ ആഗഹിക്കുന്നു. ഇന്ന് 'അമ്മ ഇല്ല. സ്വാദ് ഉള്ള എന്റെ ഇഷ്ടപ്പെട്ട കറികൾ ഇല്ല. അവിടെ മുഴുവൻ ബോക്സ് ആണ്. വിഗാരം ഇല്ലാത്ത. വിശപ്പ് മാത്രം മാറ്റുന്ന കുറെ ബോക്സ്.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 60);
+  });
+  document.querySelectorAll('a,button,.essay-card,.script-card-header').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '14px';
+      cursor.style.height = '14px';
+      ring.style.width = '52px';
+      ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '8px';
+      cursor.style.height = '8px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // Tabs
+  function switchTab(name, btn) {
+    document.querySelectorAll('.work-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.work-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Script accordion
+  function toggleScript(id) {
+    const body = document.getElementById(id);
+    const btn = document.getElementById('btn-' + id);
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    btn.textContent = isOpen ? 'Read Script' : 'Close';
+  }
+
+  // Overlays
+  function openOverlay(name) {
+    document.getElementById('overlay-' + name).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeOverlay(name) {
+    document.getElementById('overlay-' + name).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeOverlayIfBg(e, name) {
+    if (e.target === document.getElementById('overlay-' + name)) closeOverlay(name);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
